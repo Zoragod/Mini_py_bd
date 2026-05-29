@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard de gestión de usuarios y tareas — Mini Backend API" />
+  <title>TaskFlow — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h1>TaskFlow</h1>
+      </div>
+      <nav class="nav-tabs" id="nav-tabs">
+        <button class="tab-btn active" data-tab="users" id="tab-users">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Usuarios
+        </button>
+        <button class="tab-btn" data-tab="tasks" id="tab-tasks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Tareas
+        </button>
+      </nav>
+      <div class="header-stats" id="header-stats">
+        <div class="stat-chip" id="stat-users">
+          <span class="stat-number">0</span> usuarios
+        </div>
+        <div class="stat-chip" id="stat-tasks">
+          <span class="stat-number">0</span> tareas
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Users Section -->
+    <section class="section active" id="section-users">
+      <div class="section-header">
+        <div>
+          <h2>Gestión de Usuarios</h2>
+          <p class="section-subtitle">Crea y administra los usuarios del sistema</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-user" onclick="openUserModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Nuevo Usuario
+        </button>
+      </div>
+      <div class="cards-grid" id="users-grid">
+        <!-- Users rendered by JS -->
+      </div>
+      <div class="empty-state" id="users-empty" style="display:none;">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+        <h3>No hay usuarios aún</h3>
+        <p>Crea tu primer usuario para empezar</p>
+      </div>
+    </section>
+
+    <!-- Tasks Section -->
+    <section class="section" id="section-tasks">
+      <div class="section-header">
+        <div>
+          <h2>Gestión de Tareas</h2>
+          <p class="section-subtitle">Organiza y sigue el progreso de las tareas</p>
+        </div>
+        <div class="section-actions">
+          <select class="filter-select" id="filter-user" onchange="loadTasks()">
+            <option value="">Todos los usuarios</option>
+          </select>
+          <button class="btn btn-primary" id="btn-add-task" onclick="openTaskModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Nueva Tarea
+          </button>
+        </div>
+      </div>
+      <div class="tasks-list" id="tasks-list">
+        <!-- Tasks rendered by JS -->
+      </div>
+      <div class="empty-state" id="tasks-empty" style="display:none;">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <h3>No hay tareas aún</h3>
+        <p>Crea tu primera tarea para organizar el trabajo</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+
+  <!-- User Modal -->
+  <div class="modal" id="user-modal">
+    <div class="modal-header">
+      <h3 id="user-modal-title">Nuevo Usuario</h3>
+      <button class="modal-close" onclick="closeModal()" id="btn-close-user-modal">&times;</button>
+    </div>
+    <form id="user-form" onsubmit="handleUserSubmit(event)">
+      <input type="hidden" id="user-id" />
+      <div class="form-group">
+        <label for="user-name">Nombre</label>
+        <input type="text" id="user-name" placeholder="Ej: Juan Pérez" required />
+      </div>
+      <div class="form-group">
+        <label for="user-email">Email</label>
+        <input type="email" id="user-email" placeholder="Ej: juan@email.com" required />
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit-user">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal" id="task-modal">
+    <div class="modal-header">
+      <h3 id="task-modal-title">Nueva Tarea</h3>
+      <button class="modal-close" onclick="closeModal()" id="btn-close-task-modal">&times;</button>
+    </div>
+    <form id="task-form" onsubmit="handleTaskSubmit(event)">
+      <input type="hidden" id="task-id" />
+      <div class="form-group">
+        <label for="task-title">Título</label>
+        <input type="text" id="task-title" placeholder="Ej: Diseñar landing page" required />
+      </div>
+      <div class="form-group">
+        <label for="task-description">Descripción <span class="optional">(opcional)</span></label>
+        <textarea id="task-description" placeholder="Describe la tarea..." rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="task-user">Asignar a</label>
+        <select id="task-user" required>
+          <option value="">Selecciona un usuario</option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit-task">Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
